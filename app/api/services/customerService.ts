@@ -12,13 +12,21 @@ export const customerService = {
 
     },
 
+    async create(name: string) {
+        const [result] = await pool.query("INSERT INTO users (name) VALUES (?)", [name]);
+        const [rows] = await pool.query("SELECT * FROM users");
+        return rows;
+    },
+
     async update(id: number, name: string) {
         const [result] = await pool.query("UPDATE users SET name = ? WHERE id = ?", [name, id]);
-        return (result as any).affectedRows > 0;
+        const [rows] = await pool.query("SELECT * FROM users");
+        return rows;
     },
 
     async remove(id: number) {
         const [result] = await pool.query("DELETE FROM users WHERE id = ? LIMIT 1", [id]);
-        return (result as any).affectedRows > 0;
+        const [rows] = await pool.query("SELECT * FROM users");
+        return rows;
     },
 };

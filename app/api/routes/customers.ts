@@ -8,6 +8,18 @@ export async function loader({ request }: any) {
 }
 
 export async function action({ request }: any) {
+    if (request.method === "POST") {
+        const body = await request.json().catch(() => null);
+        const name = body?.name?.toString().trim();
+
+        if (!name) {
+            return Response.json({ error: "Invalid payload" }, { status: 400 });
+        }
+
+        await customerService.create(name);
+        return Response.json({ success: true });
+    }
+
     if (request.method === "PUT") {
         const body = await request.json().catch(() => null);
         const id = Number(body?.id);
