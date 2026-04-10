@@ -44,6 +44,50 @@ npm run build
 
 ## Deployment
 
+### Railway Deployment
+
+This app is a server-rendered React Router application with a Node runtime, so Railway is a good fit.
+
+#### 1. Prepare environment variables
+
+Create a local `.env` from `.env.example` for development.
+
+For Railway, set one of these configurations in your service variables:
+
+- `DATABASE_URL` using a MySQL connection string
+- Railway MySQL reference variables such as `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`, `MYSQLPASSWORD`, and `MYSQLDATABASE`
+
+If your managed MySQL instance requires TLS, also set:
+
+- `MYSQL_SSL=true`
+
+#### 2. Create Railway services
+
+- Create a Railway project
+- Add a MySQL database service
+- Add this GitHub repository as a service
+- Attach the database variables to the app service
+
+#### 3. Build and start commands
+
+Railway can use the included `Dockerfile`, or you can configure native build commands:
+
+```bash
+npm run build
+```
+
+Start command:
+
+```bash
+npm run start
+```
+
+The app already uses Railway's injected `PORT` through `react-router-serve`.
+
+#### 4. Deploy
+
+After the first deploy, open the generated Railway domain and verify the home page and customer API flow.
+
 ### Docker Deployment
 
 To build and run using Docker:
